@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeatherWear — dress for the weather, play with your style</title>
+  <meta name="description" content="Outfit recommendations from live weather, your occasion and your style. Earn coins, level up and unlock badges.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👗%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#/"><i aria-hidden="true">👗</i><span>Weather<b>Wear</b></span></a>
+      <nav class="nav" id="nav" aria-label="Main"></nav>
+      <div class="chips-hdr" id="hdr-stats" aria-live="polite"></div>
+    </div>
+  </header>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <main class="wrap" id="app" tabindex="-1"></main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

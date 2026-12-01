@@ -1,0 +1,3 @@
+data/
+.playwright-mcp/
+node_modules/

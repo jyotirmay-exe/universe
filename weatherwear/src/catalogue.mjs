@@ -1,0 +1,77 @@
+// The fixed 21-item wardrobe, taken from the Fashion Product Images dataset on Hugging Face
+// (Kaggle "Fashion Product Images", mirrored as benitomartin/fashion-product-images-small-900x1200).
+// name / colour / category come from the dataset; hfId + hfOffset locate the product photo
+// (scripts/fetch-images.mjs downloads it). warmth: 1 (very light) .. 5 (very warm).
+export const CATALOGUE = [
+  // Pants
+  { slug: 'kraus-beige-trousers', hfId: 51603, hfOffset: 4827, name: 'Kraus Jeans Women Beige Trousers', category: 'Pants', colour: 'Beige', hex: '#d9c7a7',
+    occasion: ['Office', 'Dinner', 'Date', 'College'], weather: ['mild', 'cold'], styles: ['Minimal', 'Classy'], warmth: 3,
+    description: 'Tailored beige trousers with a clean line. A neutral base that dresses up for work or dinner.' },
+  { slug: 'elle-black-trousers', hfId: 57136, hfOffset: 1340, name: 'Elle Women Black Trousers', category: 'Pants', colour: 'Black', hex: '#2b2b30',
+    occasion: ['Office', 'Dinner', 'Date', 'Party'], weather: ['mild', 'cold'], styles: ['Classy', 'Minimal', 'Trendy'], warmth: 3,
+    description: 'Sleek black trousers that sharpen any top. Works from the office to an evening out.' },
+  { slug: 'jealous21-washed-blue-jeans', hfId: 26993, hfOffset: 359, name: 'Jealous 21 Women Washed Blue Jeans', category: 'Pants', colour: 'Blue', hex: '#7f9cc4',
+    occasion: ['Casual', 'College', 'Travel', 'Date'], weather: ['cold', 'mild', 'rain'], styles: ['Casual', 'Trendy'], warmth: 4,
+    description: 'Washed blue denim jeans. A sturdy everyday staple for cooler or damp days.' },
+  // Shirts
+  { slug: 'arrow-lavender-shirt', hfId: 32394, hfOffset: 4178, name: 'Arrow Woman Lavender Shirt', category: 'Shirts', colour: 'Lavender', hex: '#cbbbe6',
+    occasion: ['Office', 'College', 'Dinner'], weather: ['mild', 'cold', 'rain'], styles: ['Classy', 'Minimal'], warmth: 2.5,
+    description: 'A formal lavender shirt that brings a soft pop of colour to workwear.' },
+  { slug: 'arrow-white-shirt', hfId: 39726, hfOffset: 3189, name: 'Arrow Woman White Shirt', category: 'Shirts', colour: 'White', hex: '#f7f6f2',
+    occasion: ['Office', 'Dinner', 'Date', 'College'], weather: ['mild', 'cold'], styles: ['Minimal', 'Classy'], warmth: 2.5,
+    description: 'A crisp white formal shirt. The one piece every wardrobe needs.' },
+  { slug: 'ucb-pink-shirt', hfId: 43305, hfOffset: 2083, name: 'United Colors of Benetton Women Pink Shirt', category: 'Shirts', colour: 'Pink', hex: '#f2b5c4',
+    occasion: ['Casual', 'Travel', 'Date', 'College'], weather: ['hot', 'mild'], styles: ['Aesthetic', 'Casual', 'Trendy'], warmth: 1.5,
+    description: 'A casual pink summer shirt, light and easy to layer or wear open.' },
+  // T-shirts
+  { slug: 'jealous21-pink-tshirt', hfId: 3954, hfOffset: 39, name: "Jealous 21 Women's Pink T-shirt", category: 'T-shirts', colour: 'Pink', hex: '#f4b2c4',
+    occasion: ['Casual', 'College', 'Travel', 'Date'], weather: ['hot', 'mild'], styles: ['Casual', 'Aesthetic', 'Trendy'], warmth: 1.5,
+    description: 'A soft pink tee for easy summer days. Breathable and comfortable.' },
+  { slug: 'lee-purple-tshirt', hfId: 6242, hfOffset: 980, name: "Lee Women's Rihana Purple T-shirt", category: 'T-shirts', colour: 'Purple', hex: '#9c7fc9',
+    occasion: ['Casual', 'College', 'Travel'], weather: ['hot', 'mild'], styles: ['Casual', 'Trendy'], warmth: 1.5,
+    description: 'A relaxed purple tee from Lee. Pairs with denim or shorts.' },
+  { slug: 'ucb-blue-tshirt', hfId: 6070, hfOffset: 999, name: "UCB Women's Young Pigment Blue T-shirt", category: 'T-shirts', colour: 'Blue', hex: '#7fa6d8',
+    occasion: ['Casual', 'Travel', 'College'], weather: ['hot', 'mild'], styles: ['Casual', 'Minimal'], warmth: 1.5,
+    description: 'A pigment-dyed blue tee with a laid-back feel. A summer everyday layer.' },
+  // Tops
+  { slug: 'wrangler-white-smocked-top', hfId: 41401, hfOffset: 311, name: 'Wrangler Women White Smocked Top', category: 'Tops', colour: 'White', hex: '#faf8f3',
+    occasion: ['Date', 'Dinner', 'Casual', 'Party'], weather: ['hot', 'mild'], styles: ['Aesthetic', 'Trendy', 'Classy'], warmth: 1.5,
+    description: 'A white smocked top with a romantic, airy shape. Light enough for the hottest afternoons.' },
+  { slug: 'elle-dark-pink-top', hfId: 57100, hfOffset: 236, name: 'Elle Women Dark Pink Top', category: 'Tops', colour: 'Pink', hex: '#d9648f',
+    occasion: ['Party', 'Date', 'Dinner'], weather: ['hot', 'mild'], styles: ['Trendy', 'Classy', 'Aesthetic'], warmth: 1.5,
+    description: 'A rich dark pink top that is dressy enough for parties and dates.' },
+  { slug: 'soliver-beige-stripes-top', hfId: 21174, hfOffset: 191, name: 's.Oliver Women Stripes Beige Top', category: 'Tops', colour: 'Beige', hex: '#e3d3b8',
+    occasion: ['Casual', 'College', 'Travel', 'Office'], weather: ['mild', 'cold'], styles: ['Minimal', 'Casual', 'Classy'], warmth: 3.5,
+    description: 'A striped beige top cut for cooler days. Understated and easy to style.' },
+  // Shorts
+  { slug: 'jealous21-cropped-denim-shorts', hfId: 27026, hfOffset: 5235, name: 'Jealous 21 Women Blue Cropped Denim Shorts', category: 'Shorts', colour: 'Blue', hex: '#8fb0d8',
+    occasion: ['Casual', 'Travel', 'College'], weather: ['hot'], styles: ['Casual', 'Trendy'], warmth: 1,
+    description: 'Cropped blue denim shorts for the hottest days.' },
+  { slug: 'only-brown-shorts', hfId: 32590, hfOffset: 546, name: 'ONLY Women Brown Shorts', category: 'Shorts', colour: 'Brown', hex: '#8b6a4f',
+    occasion: ['Casual', 'Travel', 'Date', 'College'], weather: ['hot', 'mild'], styles: ['Casual', 'Aesthetic', 'Minimal'], warmth: 1.5,
+    description: 'Earthy brown shorts in a casual cut. Easy with a white top.' },
+  { slug: 'urban-yoga-pink-shorts', hfId: 28460, hfOffset: 1146, name: 'Urban Yoga Women Pink Shorts', category: 'Shorts', colour: 'Pink', hex: '#f08bb0',
+    occasion: ['Casual', 'Travel', 'College'], weather: ['hot'], styles: ['Casual', 'Trendy'], warmth: 1,
+    description: 'Stretchy pink shorts that stay comfortable all day. Great for travel.' },
+  // Dresses
+  { slug: 'forever-new-pink-dress', hfId: 6874, hfOffset: 1085, name: 'Forever New Women Pink Sleeveless Dress', category: 'Dresses', colour: 'Pink', hex: '#f3b6c8',
+    occasion: ['Date', 'Dinner', 'Party', 'Casual'], weather: ['hot', 'mild'], styles: ['Aesthetic', 'Classy', 'Trendy'], warmth: 1.5,
+    description: 'A pink sleeveless dress that is pretty, breezy and ready for evenings out.' },
+  { slug: 'arrow-cream-dress', hfId: 18896, hfOffset: 4982, name: 'Arrow Woman Solid Cream Dress', category: 'Dresses', colour: 'Cream', hex: '#efe3c8',
+    occasion: ['Office', 'Dinner', 'Date', 'College', 'Travel'], weather: ['mild', 'cold'], styles: ['Minimal', 'Classy'], warmth: 3,
+    description: 'A solid cream dress with a polished cut. Equally good at the office or at dinner.' },
+  { slug: 'avirate-black-silver-dress', hfId: 59988, hfOffset: 5624, name: 'Avirate Black & Silvery Grey Dress', category: 'Dresses', colour: 'Black', hex: '#3a3a40',
+    occasion: ['Party', 'Dinner', 'Date'], weather: ['hot', 'mild'], styles: ['Trendy', 'Classy', 'Aesthetic'], warmth: 2,
+    description: 'A black dress with silvery grey detail. Made for parties and late dinners.' },
+  // Shoes
+  { slug: 'nike-capri-white-shoes', hfId: 12702, hfOffset: 3248, name: 'Nike Women Capri White Casual Shoes', category: 'Shoes', colour: 'White', hex: '#f4f4f4',
+    occasion: ['Casual', 'Travel', 'College', 'Date', 'Office'], weather: ['hot', 'mild', 'cold', 'rain'], styles: ['Minimal', 'Casual', 'Trendy'], warmth: 2,
+    description: 'Clean white Nike casual shoes. Closed and comfortable, good for walking and damp pavements.' },
+  { slug: 'adidas-lavender-sports-shoes', hfId: 46086, hfOffset: 214, name: 'ADIDAS Women Lavender Hagkok Sports Shoes', category: 'Shoes', colour: 'Lavender', hex: '#b9a5e0',
+    occasion: ['Casual', 'Travel', 'College'], weather: ['hot', 'mild', 'cold', 'rain'], styles: ['Casual', 'Trendy', 'Aesthetic'], warmth: 2.5,
+    description: 'Lavender Adidas sports shoes with a grippy, closed build. Comfortable for long days and wet weather.' },
+  // Heel
+  { slug: 'enroute-white-heels', hfId: 14409, hfOffset: 368, name: 'Enroute Women Casual White Heels', category: 'Heels', colour: 'White', hex: '#f8f8f6',
+    occasion: ['Party', 'Date', 'Dinner', 'Office'], weather: ['hot', 'mild'], styles: ['Classy', 'Trendy', 'Aesthetic'], warmth: 1,
+    description: 'White heels that lift any dress or tailored outfit.' },
+];
