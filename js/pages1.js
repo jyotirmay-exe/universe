@@ -141,20 +141,25 @@
   function cityHud(pg) {
     const s = S(), cs = E.stats.city(), cv = pg.cv, a = s.settings.ambience;
     const chips = ['<button class="chip" data-act="city-fit">All</button>'].concat(Array.from({ length: s.city.unlocked }, (_, i) => `<button class="chip" data-act="district" data-i="${i}">${esc(E.layout.districtName(i))}</button>`)).join('');
-    $('#chud').innerHTML = `<div class="hud tl"><div class="glass hudcard"><div class="stat"><b>${cs.total}</b><span>Buildings</span></div><div class="stat"><b>${cs.districts}</b><span>Districts</span></div><div class="stat"><b style="font-size:16px;line-height:2">${cs.stage}</b><span>Stage</span></div></div></div>
+    const sample=!!cv?.showcase;
+    $('#chud').innerHTML = `<div class="hud tl"><div class="harbor-title"><h1>${sample?'Meridian Harbor':cs.districts===1?esc(E.layout.districtName(0)):'Your city'}</h1><p>${sample?'Model district · architectural preview':`${esc(cs.stage)} · ${cs.total} ${cs.total===1?'building':'buildings'} · ${cs.districts} ${cs.districts===1?'district':'districts'}`}</p></div></div>
       <div class="hud tr"><button class="icon-btn glass" data-act="city-zoom" data-f="1.3" aria-label="Zoom in">+</button><button class="icon-btn glass" data-act="city-zoom" data-f="0.77" aria-label="Zoom out">−</button><button class="icon-btn glass" data-act="city-fit" aria-label="Fit city" title="Fit">⤢</button><button class="icon-btn glass" data-act="city-collection" aria-label="Building collection" title="Collection">▦</button><button class="icon-btn glass" data-act="city-amb" aria-label="Ambience" title="Ambience">☾</button></div>
-      <div class="hud bl">${chips}</div>
+      <div class="hud bl"><button class="chip harbor-switch" data-act="city-showcase" aria-pressed="${sample}">${sample?'← Your city':'Tour model district ↗'}</button>${sample?'':chips}</div>
       ${ui.ambOpen ? `<div class="glass" style="position:absolute;z-index:5;right:60px;top:14px;padding:14px;width:250px"><h3 style="margin-bottom:8px">City ambience</h3>
         ${[['traffic', 'Ground traffic'], ['flying', 'Flying cars'], ['lights', 'Window lights'], ['animations', 'Animations']].map((r) => `<div class="setrow" style="padding:6px 0"><span>${r[1]}</span><label class="switch"><input type="checkbox" ${a[r[0]] ? 'checked' : ''} data-chg="amb" data-k="${r[0]}"><i></i></label></div>`).join('')}
         <label class="f" style="margin-top:8px">Weather<select data-chg="amb" data-k="weather">${['off', 'rain', 'fog', 'storm'].map((o) => `<option ${a.weather === o ? 'selected' : ''}>${o}</option>`).join('')}</select></label>
         <label class="f" style="margin-top:8px">Day / night<select data-chg="amb" data-k="daynight">${[['real', 'Real local time'], ['sim', 'Simulated cycle'], ['day', 'Day'], ['dusk', 'Evening'], ['night', 'Night']].map((o) => `<option value="${o[0]}" ${a.daynight === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></label></div>` : ''}
-      ${cs.total === 0 ? '<div class="glass" style="position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);padding:22px;text-align:center;max-width:300px"><h3>Your city is waiting</h3><p class="sub" style="margin:6px 0 14px">Complete a Pomodoro to construct your first building.</p><button class="btn pri" data-act="goto" data-v="focus">▶ Start Focus</button></div>' : ''}`;
+      ${cs.total===0&&!sample?'<div class="harbor-empty"><p>One focus session builds your first address.</p><button class="btn sm" data-act="goto" data-v="focus">Start Focus →</button></div>':''}`;
     if (cv) cv.dirty = true;
   }
   function detail(b) {
     const box = $('#cdetail'); if (!box) return;
     if (!b) { box.innerHTML = ''; return; }
     const R = E.RARITY[b.rarity], d = E.design(b.design);
+    if(b.sample){
+      box.innerHTML=`<div class="glass detail"><div class="row between">${rarTag(b.rarity)}<button class="icon-btn" data-act="close-detail" aria-label="Close">✕</button></div><div class="dmin"><canvas id="dprevb"></canvas></div><h2>${esc(d.name)}</h2><p>${esc(d.desc)}</p><p class="sub">Model exhibit · ${esc(d.cat)}</p></div>`;
+      FS.drawPreview($('#dprevb'),b.design,b.rarity,130);return;
+    }
     box.innerHTML = `<div class="glass detail"><div class="row between"><span class="tag r-${b.rarity}">${R.name}</span><button class="icon-btn" data-act="close-detail" aria-label="Close">✕</button></div>
       <div class="dmin" style="margin-top:10px"><canvas id="dprevb"></canvas></div><h2 style="margin-bottom:2px">${esc(b.name)}</h2><p class="sub" style="font-size:12px;margin-bottom:10px">${esc(d ? d.desc : '')}</p>
       <dl class="kv"><dt>Category</dt><dd>${esc(b.category)}</dd><dt>District</dt><dd>${esc(b.district)}</dd><dt>Footprint</dt><dd>${b.w}×${b.h} · (${b.x}, ${b.y})</dd><dt>Constructed</dt><dd>${fmtDT(b.builtAt)}</dd><dt>Focus task</dt><dd>${esc(b.task || 'Untitled focus')}</dd><dt>Session length</dt><dd>${fmtMin(b.durationMin)}</dd><dt>Session ID</dt><dd style="font:600 11px var(--mono)">${esc(String(b.sessionId).slice(-8))}</dd></dl></div>`;
@@ -162,7 +167,7 @@
   }
   ui.pages.city = {
     bleed: true,
-    render() { return `<div class="cityshell" id="cshell"><canvas id="ccv"></canvas><div id="chud"></div><div id="cdetail"></div></div>`; },
+    render() { return `<div class="cityshell" id="cshell"><canvas id="ccv" aria-label="Angled waterfront city. Drag to pan, scroll or pinch to zoom, and select a building to inspect it."></canvas><div id="chud"></div><div id="cdetail"></div></div>`; },
     mount() {
       this.cv = new FS.CityView($('#ccv'), { interactive: true, onSelect: detail });
       const id = ui.constructId; ui.constructId = null;
@@ -176,6 +181,7 @@
   };
   A['city-zoom'] = (el) => { const cv = ui.cityPage && ui.cityPage.cv; if (cv) cv.zoomBy(+el.dataset.f); };
   A['city-fit'] = () => { const cv = ui.cityPage && ui.cityPage.cv; if (cv) cv.fit(); };
+  A['city-showcase']=()=>{const pg=ui.cityPage;if(pg?.cv){pg.cv.setShowcase(!pg.cv.showcase);cityHud(pg);}};
   A.district = (el) => { const cv = ui.cityPage && ui.cityPage.cv; if (cv) cv.focusBlock(+el.dataset.i); };
   A['close-detail'] = () => { const cv = ui.cityPage && ui.cityPage.cv; if (cv) cv.select(null); else detail(null); };
   A['city-amb'] = () => { ui.ambOpen = !ui.ambOpen; if (ui.cityPage) cityHud(ui.cityPage); };
