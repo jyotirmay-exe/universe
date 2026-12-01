@@ -141,3 +141,54 @@ test('corrupted / imported data is repaired, export round-trips', () => {
   assert.strictEqual(store.state.buildings.length, 1);
   assert.throws(() => store.importJSON('{"hello":1}'));
 });
+
+test('veteran demo profile obeys the reward rules', () => {
+  require('../js/demo.js');
+  const { demo } = globalThis.FS;
+  const S = demo.build(new Date(2026, 11, 1, 10, 0));
+  const done = S.sessions.filter((s) => s.status === 'completed');
+  assert.ok(done.length > 100);
+  assert.strictEqual(S.buildings.length, done.length);
+  assert.ok(done.every((s) => S.buildings.filter((b) => b.sessionId === s.id).length === 1));
+  assert.ok(S.sessions.filter((s) => s.status === 'abandoned').every((s) => !s.buildingId));
+  const cells = new Set(); S.buildings.forEach((b) => E.layout.cellsOf(b).forEach((c) => { assert.ok(!cells.has(c), 'overlap at ' + c); cells.add(c); }));
+  assert.strictEqual(S.xp.total, S.completions.reduce((a, c) => a + c.xp, 0));
+  const lv = E.levelInfo(S.xp.total);
+  assert.strictEqual(lv.level, 9);
+  assert.ok(lv.need - lv.into <= 20);
+  assert.strictEqual(S.pendingReveal, null);
+});
+
+test('newcomer starts empty; profiles seed once per origin and ?reset rebuilds', () => {
+  const { demo } = globalThis.FS;
+  Object.keys(mem).forEach((k) => delete mem[k]);
+  assert.ok(demo.seed('newcomer'));
+  assert.strictEqual(store.state.profile.name, 'Nova');
+  assert.strictEqual(store.state.buildings.length, 0);
+  assert.strictEqual(store.state.sessions.length, 0);
+  assert.strictEqual(E.levelInfo(store.state.xp.total).level, 1);
+  E.timer.start('first', Date.now() - 26 * MIN);
+  E.timer.tick(Date.now());
+  assert.strictEqual(store.state.buildings.length, 1);
+  assert.strictEqual(demo.seed('newcomer'), false, 'a reload must keep the recorded progress');
+  assert.strictEqual(store.state.buildings.length, 1);
+  assert.ok(demo.seed('newcomer', true));
+  assert.strictEqual(store.state.buildings.length, 0);
+  assert.ok(demo.seed('veteran'), 'a different profile replaces the save');
+  assert.strictEqual(store.state.profile.name, 'Kai');
+  assert.strictEqual(demo.seed('nobody'), false);
+});
+
+test('skipTimer jumps a running focus session to its last seconds without finishing it', () => {
+  const { demo } = globalThis.FS;
+  fresh();
+  assert.strictEqual(demo.skipTimer(), false, 'nothing to skip while idle');
+  const t0 = Date.now();
+  E.timer.start('skip me', t0);
+  assert.ok(demo.skipTimer(t0 + 1000));
+  assert.strictEqual(store.state.timer.endsAt, t0 + 4000);
+  assert.strictEqual(store.state.buildings.length, 0);
+  E.timer.tick(t0 + 4001);
+  assert.strictEqual(store.state.buildings.length, 1);
+  assert.strictEqual(store.state.xp.total, 0);
+});

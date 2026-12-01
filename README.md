@@ -22,5 +22,21 @@ Open `index.html` in a browser. No build step, no dependencies.
 node --test tests/
 ```
 
+## Demo profiles (for recording)
+```
+node demo/serve.js
+```
+
+| URL | Player | State |
+| --- | --- | --- |
+| `http://localhost:5173` | **Nova**, brand-new | Level 1, empty city, no sessions. A first Pomodoro builds the first building. |
+| `http://localhost:5174` | **Kai**, six weeks in | A dense metropolis from about 140 completed Pomodoros across 26 districts, level 9 and 12 XP short of level 10, a 40+ day focus streak, 15 achievements. Completing **Practice Japanese** triggers the level-up to City Builder. |
+
+- Each port is a separate browser origin with its own save, so the two profiles never mix. Nothing is written until you open the page, and your own `file://` save is untouched.
+- The veteran is replayed chronologically through the real reward, XP and achievement rules with a fixed seed, so every building maps to a real session and no counter is hand-edited. Dates are relative to today.
+- Each profile loads once, and your progress in it survives reloads. Add `?reset` to a URL (for example `http://localhost:5173/?reset`) to rebuild that profile.
+- `Alt`+`Shift`+`S` jumps a running focus timer to its last 3 seconds, so a recording does not wait 25 minutes. The session still completes normally and earns one building.
+- Ports can be changed with `PORT_NEWCOMER` and `PORT_VETERAN`.
+
 ## Notes
 Draft 1 is plain HTML/CSS/JS (Canvas + SVG) because package downloads were unavailable. The architecture (`js/storage.js`, `js/engine.js`, `js/city.js`, `js/env.js`, `js/ui.js`, `js/pages*.js`) maps cleanly onto the suggested React/Vite structure for a later port.

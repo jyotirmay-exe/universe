@@ -41,7 +41,7 @@
     }
     return { from: before.level, to: after.level, title: after.title, rewards };
   }
-  E.levelInfo = levelInfo; E.xpNeeded = need; E.titleFor = titleFor; E.LEVEL_REWARDS = LEVEL_REWARDS;
+  E.levelInfo = levelInfo; E.applyXp = applyXp; E.xpNeeded = need; E.titleFor = titleFor; E.LEVEL_REWARDS = LEVEL_REWARDS;
   E.DIFFICULTY = { easy: { label: 'Easy', xp: 20 }, medium: { label: 'Medium', xp: 40 }, hard: { label: 'Hard', xp: 75 }, epic: { label: 'Epic', xp: 150 } };
 
   /* ---------------- building catalogue ---------------- */
@@ -362,6 +362,7 @@
     ACHIEVEMENTS.forEach((a) => { if (!S.achievements[a.id] && a.test(S)) { S.achievements[a.id] = now.getTime(); fresh.push(a); } });
     return fresh;
   }
+  E.checkAchievementsFor = checkAchievements;
   E.checkAchievements = () => { const f = checkAchievements(st()); if (f.length) { store.save(); store.notify(); } return f; };
 
   /* ---------------- stats (derived only from stored data) ---------------- */

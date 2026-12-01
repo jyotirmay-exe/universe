@@ -173,7 +173,7 @@
       const id = ui.constructId; ui.constructId = null;
       const b = id && S().buildings.find((x) => x.id === id);
       cityHud(this);
-      if (b) this.cv.construct(b, () => ui.toast(`<span class="ic">🏙️</span><div><b>${esc(b.name)} online</b><div>${S().buildings.length} buildings in your city</div></div>`));
+      if (b) this.cv.construct(b, () => ui.toast(`<span class="ic">🏙️</span><div><b>${esc(b.name)} online</b><div>${S().buildings.length === 1 ? 'Your first building is standing' : S().buildings.length + ' buildings in your city'}</div></div>`));
       this.cv.start(); ui.cityPage = this;
     },
     update() { if (!this.cv) return; cityHud(this); },
